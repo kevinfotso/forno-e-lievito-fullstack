@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="api-base-url" content="" />
+  <meta name="theme-color" content="#17251f" />
+  <title>Bistrot Sapori — Cucina di stagione</title>
+  <link rel="stylesheet" href="assets/css/stile.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigazione principale">
+      <a href="#home" class="logo">Bistrot <span>Sapori</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="#menu">Il menu</a></li>
+        <li><a href="#prenota">Prenota</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+        <li><a href="#admin" class="btn-cta">Area staff</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="badge-hero">Cucina genuina, ingredienti di stagione</span>
+        <h1>Il gusto delle cose fatte con cura.</h1>
+        <p>Piatti preparati ogni giorno, sapori locali e un tavolo pronto ad accoglierti.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn-primary">Scopri il menu</a>
+          <a href="#prenota" class="btn-secondary">Prenota un tavolo</a>
+        </div>
+        <p class="hero-note">Via Roma 10, Varese · Pranzo e cena</p>
+      </div>
+    </section>
+
+    <section class="about-section container">
+      <div class="about-grid">
+        <article class="about-text">
+          <h2>Benvenuti al Bistrot Sapori</h2>
+          <p>Una cucina semplice e sincera, con ingredienti selezionati e un menu che segue la stagione.</p>
+          <p>Consulta i piatti disponibili e inviaci una richiesta: il nostro staff ti ricontatterà per confermare il tavolo.</p>
+        </article>
+        <aside class="hours-card" aria-label="Orari di apertura">
+          <h3>Orari di apertura</h3>
+          <p><strong>Lunedì – Venerdì</strong><br />12:00–15:00 · 19:00–23:00</p>
+          <p><strong>Sabato</strong><br />12:30–15:30 · 19:00–23:30</p>
+          <p><strong>Domenica</strong><br />12:30–16:00 · Cena chiuso</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Fatto con ingredienti scelti</span>
+          <h2>Il nostro menu</h2>
+          <p class="subtitle-serif">Piatti, prezzi e disponibilità aggiornati dal ristorante.</p>
+        </div>
+        <div class="menu-filters" role="search" aria-label="Filtra il menu">
+          <label class="sr-only" for="menu-search">Cerca un piatto</label>
+          <input id="menu-search" type="search" placeholder="Cerca un piatto..." />
+          <label class="sr-only" for="category-filter">Filtra per categoria</label>
+          <select id="category-filter"><option value="">Tutte le categorie</option></select>
+          <label class="availability-filter"><input id="available-only" type="checkbox" /> Solo disponibili</label>
+        </div>
+        <p id="menu-status" class="status-message" role="status" aria-live="polite">Caricamento del menu...</p>
+        <div id="menu-list" class="menu-products"></div>
+      </div>
+    </section>
+
+    <section id="prenota" class="contact-section container">
+      <div class="section-header">
+        <span class="eyebrow">Ti aspettiamo</span>
+        <h2>Richiedi un tavolo</h2>
+        <p>La richiesta non è una conferma: il nostro staff ti contatterà per verificare la disponibilità.</p>
+      </div>
+      <form id="reservation-form" class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="booking-name">Nome e cognome</label>
+            <input id="booking-name" name="nome" autocomplete="name" maxlength="120" required />
+          </div>
+          <div class="form-group">
+            <label for="booking-email">Email</label>
+            <input id="booking-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="booking-phone">Telefono</label>
+            <input id="booking-phone" name="telefono" type="tel" autocomplete="tel" maxlength="30" required />
+          </div>
+          <div class="form-group">
+            <label for="booking-guests">Numero di persone</label>
+            <input id="booking-guests" name="persone" type="number" min="1" value="2" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="booking-datetime">Data e ora</label>
+          <input id="booking-datetime" name="dataOra" type="datetime-local" required />
+        </div>
+        <div class="form-group">
+          <label for="booking-notes">Note (facoltative)</label>
+          <textarea id="booking-notes" name="note" rows="3" maxlength="1000"></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Invia richiesta</button>
+        <p id="reservation-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="contatti" class="contact-section contact-section--alt container">
+      <div class="section-header">
+        <span class="eyebrow">Scrivici</span>
+        <h2>Contatti</h2>
+        <p>Per informazioni, allergeni o richieste speciali, inviaci un messaggio.</p>
+      </div>
+      <form id="contact-form" class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contact-name">Nome</label>
+            <input id="contact-name" name="nome" autocomplete="name" maxlength="120" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="contact-message">Messaggio</label>
+          <textarea id="contact-message" name="messaggio" rows="4" maxlength="2000" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Invia messaggio</button>
+        <p id="contact-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="admin" class="admin-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Solo personale autorizzato</span>
+          <h2>Area staff</h2>
+          <p>Accedi per gestire categorie, prodotti e consultare le richieste ricevute.</p>
+        </div>
+        <form id="admin-login" class="admin-login">
+          <div class="form-group">
+            <label for="admin-username">Utente</label>
+            <input id="admin-username" name="username" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="admin-password">Password</label>
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn-primary">Accedi</button>
+          <p id="admin-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <div id="admin-workspace" class="admin-workspace" hidden>
+          <div class="admin-toolbar">
+            <p>Sessione staff attiva per questa pagina.</p>
+            <button id="admin-logout" type="button" class="btn-secondary">Esci</button>
+          </div>
+          <p id="admin-workspace-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+          <div class="admin-grid">
+            <section class="admin-card">
+              <h3>Categoria</h3>
+              <form id="category-form" class="admin-form">
+                <input id="category-id" type="hidden" />
+                <label for="category-name">Nome</label>
+                <input id="category-name" maxlength="100" required />
+                <label for="category-description">Descrizione</label>
+                <textarea id="category-description" rows="2"></textarea>
+                <div class="admin-form-actions">
+                  <button type="submit" class="btn-primary">Salva categoria</button>
+                  <button id="category-cancel" type="button" class="btn-secondary" hidden>Annulla</button>
+                </div>
+              </form>
+              <div id="admin-categories" class="admin-list"></div>
+            </section>
+            <section class="admin-card">
+              <h3>Prodotto</h3>
+              <form id="product-form" class="admin-form">
+                <input id="product-id" type="hidden" />
+                <label for="product-name">Nome</label>
+                <input id="product-name" maxlength="150" required />
+                <label for="product-description">Descrizione</label>
+                <textarea id="product-description" rows="2"></textarea>
+                <div class="form-row">
+                  <div><label for="product-price">Prezzo (€)</label><input id="product-price" type="number" min="0.01" step="0.01" required /></div>
+                  <div><label for="product-stock">Disponibilità</label><input id="product-stock" type="number" min="0" step="1" value="1" required /></div>
+                </div>
+                <div class="form-row">
+                  <div><label for="product-sku">Codice (facoltativo)</label><input id="product-sku" maxlength="255" /></div>
+                  <div><label for="product-category">Categoria</label><select id="product-category" required></select></div>
+                </div>
+                <label for="product-image">URL immagine (facoltativo)</label>
+                <input id="product-image" type="url" maxlength="2048" placeholder="https://..." />
+                <label class="availability-filter"><input id="product-active" type="checkbox" checked /> Visibile nel menu</label>
+                <div class="admin-form-actions">
+                  <button type="submit" class="btn-primary">Salva prodotto</button>
+                  <button id="product-cancel" type="button" class="btn-secondary" hidden>Annulla</button>
+                </div>
+              </form>
+              <div id="admin-products" class="admin-list"></div>
+            </section>
+          </div>
+          <section class="admin-card admin-inbox">
+            <div class="admin-toolbar">
+              <h3>Richieste ricevute</h3>
+              <button id="refresh-requests" type="button" class="btn-secondary">Aggiorna</button>
+            </div>
+            <div class="admin-grid">
+              <div><h4>Prenotazioni (in attesa di conferma)</h4><div id="admin-bookings" class="admin-list"></div></div>
+              <div><h4>Messaggi</h4><div id="admin-contacts" class="admin-list"></div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="dialog-title">
+    <button id="dialog-close" class="dialog-close" type="button" aria-label="Chiudi">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p><strong>Bistrot Sapori</strong> — Via Roma 10, Varese · Tel. +39 0332 000000</p>
+      <p class="footer-note">Le prenotazioni inviate sono richieste e diventano confermate solo dopo il riscontro del ristorante.</p>
+    </div>
+  </footer>
+  <script src="assets/scripts/templates.js"></script>
+  <script src="assets/scripts/fetch.js"></script>
+  <script src="assets/scripts/main.js"></script>
+</body>
+</html>
