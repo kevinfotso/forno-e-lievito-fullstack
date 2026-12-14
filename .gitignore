@@ -1,3 +1,40 @@
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+secrets/
+
+# Archives and old versions
+frontend-old/
+/frontend-old/
+*/*-old/
+frontend_old/
+*-old/
+*.bak
+*.backup
+
+# Dependencies and build outputs
+node_modules/
+dist/
+.dist/
+.vite/
+target/
+.mvn/
+*.jar
+*.war
+
+# IDE files, logs and local data
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+mysql_data/
+mariadb_data/
+postgres_data/
+
+
+
